@@ -1558,7 +1558,13 @@ window.EN={
 "残ったもの": "What Remained",
 "長篠城は守りぬかれました。城を守った奥平信昌は、のちに家康の娘を妻にむかえます。武田家は多くの家臣を失い、七年後の1582年にほろびました。設楽原には、いまも戦った人たちの墓が残っています。": "Nagashino Castle was saved. Its defender Okudaira Nobumasa later married Ieyasu's daughter. The Takeda had lost many retainers, and the house fell seven years later, in 1582. Graves of those who fought still stand around Shitaragahara.",
 "倒れた人の多くは、名前も残っていない足軽や農民でした。": "Most of the dead were foot soldiers and farmers whose names were never recorded.",
-"この場面を戦う": "Fight this scene"
+"この場面を戦う": "Fight this scene",
+"端末の調子を見る": "Device check",
+"読み直す": "Reload",
+"敵が押し返してくる！": "The enemy pushes back!",
+"味方の隊が突っこんだ！": "An allied squad charges!",
+"味方の新手が駆けつけた": "Fresh allies arrive",
+"画面を描く力が足りなくなりました。「かるい」画質に変えたので、読み直してください。": "Your device ran out of graphics power. Quality is now set to Light. Please reload."
 },
 "r": [
 [

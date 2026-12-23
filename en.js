@@ -1564,7 +1564,16 @@ window.EN={
 "敵が押し返してくる！": "The enemy pushes back!",
 "味方の隊が突っこんだ！": "An allied squad charges!",
 "味方の新手が駆けつけた": "Fresh allies arrive",
-"画面を描く力が足りなくなりました。「かるい」画質に変えたので、読み直してください。": "Your device ran out of graphics power. Quality is now set to Light. Please reload."
+"画面を描く力が足りなくなりました。「かるい」画質に変えたので、読み直してください。": "Your device ran out of graphics power. Quality is now set to Light. Please reload.",
+"助太刀": "Rescue",
+"囲まれた味方を、一つの戦で3人助ける": "Save 3 surrounded allies in one battle",
+"頭の上に黄色いしるしのある味方が囲まれている。敵を倒して助けると、しばらく一緒に戦う": "An ally with a yellow marker is surrounded. Beat the enemies and he fights beside you for a while",
+"敵が左右から回りこむ": "Enemies circle both sides",
+"左の後ろに敵！": "Enemy behind, left!",
+"右の後ろに敵！": "Enemy behind, right!",
+"味方が囲まれた！　助けろ": "Ally surrounded! Help him",
+"助かった！　共に戦おう": "Thank you! Let us fight together",
+"はぐれ馬にぶつかった": "Hit by a stray horse"
 },
 "r": [
 [

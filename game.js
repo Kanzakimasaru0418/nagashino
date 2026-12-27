@@ -798,7 +798,7 @@ const P={out:false,blade:false,guard:false,vault:null,cut:0,lx:0,lz:0,vz:0,sp:0,
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),distP=u=>Math.hypot(u.x-P.x,u.z-P.z),angP=u=>wrap(Math.atan2(P.x-u.x,P.z-u.z)-P.yaw);
 const stick={x:0,y:0},keys={},bombs=[];
 function damageFence(n,x=0){if(mode!=='play')return;S.fence=Math.max(0,S.fence-n*(S.hard?1.4:lv().fence)*(P.out?.5:1)*(S.day?.65:1)*(S.wl?.075:1));fenceFx.hit(x,S.fence/CONFIG.fenceHp);if(S.fence<=0){if(!S.day&&!S.xm&&!(S.fl>=2))return fallBack();finish(false,S.xm?'城が落ちた':'柵が破られた')}}
-function hurt(d){if(mode!=='play'||P.dn||CM||P.air||S.kan||P.vc||P.inv>T||S_('yado'))return;if(P.rsh>0)d*=.35;vibe(d>=8?70:35);d*=(S.gen?.42:S.wl?.45:S.xm==='hata'&&S.hf?.7:S.xm==='hime'?.75:1)*lv().hurt*(S.role==='samurai'?.8:1)*(S.gen?1:S.arm||1);if(S.tut)d=Math.min(d,Math.max(0,S.php-40));if(d>=8&&R()<.6)vo('ugu',.6,0,0,rr(.92,1.05));if(P.ride){d*=.7;if(--P.ride.hp<=0)thrown()}if(!S.gen&&d>=8&&R()<CONFIG.wound&&!(P.wA&&P.wL)){const a=!P.wA&&(P.wL||R()<.5);a?P.wA=1:P.wL=1;feed(a?'腕に傷を負った':'足に傷を負った')}P.bd=0;S.php-=d;S.cap=Math.max(45,S.cap-d*.3);morale(-1);P.hurtT=0;shake=Math.max(shake,.8);sfx.hurt();if(S.php<=0&&stand())return;if(S.php<=0){S.php=0;if((S.fallen|0)<lv().up&&!P.vault)return godown();finish(false,'討ち死に')}}
+function hurt(d){if(mode!=='play'||P.dn||CM||P.air||S.kan||P.vc||P.inv>T||S_('yado'))return;if(P.rsh>0)d*=.35;vibe(d>=8?70:35);d*=(S.gen?.42:S.wl?.45:S.xm==='hata'?S.hf?.55:.75:S.xm==='hime'?.75:1)*lv().hurt*(S.role==='samurai'?.8:1)*(S.gen?1:S.arm||1);if(S.tut)d=Math.min(d,Math.max(0,S.php-40));if(d>=8&&R()<.6)vo('ugu',.6,0,0,rr(.92,1.05));if(P.ride){d*=.7;if(--P.ride.hp<=0)thrown()}if(!S.gen&&d>=8&&R()<CONFIG.wound&&!(P.wA&&P.wL)){const a=!P.wA&&(P.wL||R()<.5);a?P.wA=1:P.wL=1;feed(a?'腕に傷を負った':'足に傷を負った')}P.bd=0;S.php-=d;S.cap=Math.max(45,S.cap-d*.3);morale(-1);P.hurtT=0;shake=Math.max(shake,.8);sfx.hurt();if(S.php<=0&&stand())return;if(S.php<=0){S.php=0;if((S.fallen|0)<lv().up&&!P.vault)return godown();finish(false,'討ち死に')}}
 /* 倒れる：1つの隊につき1回だけ、味方が引き起こしてくれる */
 function godown(){P.tsu=null;P.bd=0;if(P.ride)thrown();S.fallen=(S.fallen|0)+1;S.nd=(S.nd||0)+1;S.php=1;P.dn=.001;P.drawing=P.guard=P.wantAds=false;P.dr=0;$('bA').className='';sfx.thud(0);sfx.ring();if(muf)muf.frequency.setTargetAtTime(420,ac.currentTime,.05);
   const l=(S.gen?squad:P.out?mates:allies).filter(a=>!a.dead);l.sort((a,b)=>distP(a)-distP(b));const h=P.help=l[0]||mates[0];if(h.dead){h.dead=0;h.r=null}h.helping=1;h.tg=null;if(distP(h)>9){h.x=P.x+rr(-4,4);h.z=P.z+7}pts('')}
@@ -1167,7 +1167,7 @@ function update(dt){
 }
 function render(){
   cull=!CM&&!P.vc&&(mode==='play'||mode==='photo')||mode==='paused'||mode==='up';{const w=P.air?P.air.yaw:P.yaw;cfx=-Math.sin(w);cfz=-Math.cos(w)}
-  for(const k in parts)parts[k].n=0;low.n=0;lodD=((touch?[21,15,11][lite]:30)*Math.max(1,50/cam.fov))**2;drawCrowd();units.forEach(drawUnit);if(mode!=='title'&&mode!=='how'){if(P.z>-80&&showAl())allies.forEach(drawUnit);if(!S.tut&&!S.gen)mates.forEach(drawUnit);ring.forEach(drawUnit);if(S.gen)squad.forEach(drawUnit);me.gsd=!!S.gen;riders.forEach(drawUnit);if(msgR)drawUnit(msgR);if(CM&&CM.near&&!P.ride){me.x=P.x;me.z=P.z;me.yaw=P.yaw+PI;me.sw=Math.max(.05,.62-CM.t*.12);me.gp=1.1;me.run=.5;drawUnit(me)}steeds.forEach(drawUnit);drawArrows()}draw2x();draw3x();draw4x();draw5x();draw7();draw8();if(!S||!S.as&&!S.xm)decor.forEach(drawUnit);
+  for(const k in parts)parts[k].n=0;low.n=0;lodD=((touch?[21,15,11][lite]:30)*Math.max(1,50/cam.fov))**2;drawCrowd();units.forEach(drawUnit);if(mode!=='title'&&mode!=='how'){if(P.z>-80&&showAl())allies.forEach(drawUnit);if(!S.tut&&!S.gen)mates.forEach(drawUnit);ring.forEach(drawUnit);if(S.gen)squad.forEach(drawUnit);me.gsd=!!S.gen;riders.forEach(drawUnit);if(msgR)drawUnit(msgR);if(CM&&CM.near&&!P.ride){me.x=P.x;me.z=P.z;me.yaw=P.yaw+PI;me.sw=Math.max(.05,.62-CM.t*.12);me.gp=1.1;me.run=.5;drawUnit(me)}steeds.forEach(drawUnit);drawArrows()}draw2x();draw3x();draw4x();draw5x();draw7();draw8();draw10();if(!S||!S.as&&!S.xm)decor.forEach(drawUnit);
   if(!S||!S.pl)for(let [x,y,z] of nob){if(red()&&S.xm!=='sana')z=TK-z-(z?0:5);else if(S&&(S.wl||S_('siro','mato','yabu'))&&z<0)continue;J(M2,null,x,gy(x,z)+.6,z,0,z>0?PI:.0);M2.scale(SC.set(1.7,1.7,1.7));put('po',M2,cWh);put('nb',M2,cNo)}
   if(!red()&&!(S&&S.pl))for(let i=0;i<20;i++){const x=-57+i*6;{const z=-203-(i%3)*5;J(M2,null,x,gy(x,z)+1.4,z)};M2.scale(SC.set(2.5,2.5,2.5));put('po',M2,cWh);put('fl',M2,C$('#9c1a10'))}
   for(const k in parts){const p=parts[k];p.m.count=p.n;p.m.instanceMatrix.needsUpdate=true;p.m.instanceColor.needsUpdate=true}
@@ -1251,7 +1251,7 @@ const MO={
   sana:{g:'def',b:'真',t:'真田丸',d:'大坂の陣。引きつけて撃ち、最後は打って出る',m:'約3分',h:'1614年、大坂冬の陣。赤い鎧の真田軍の一人として、出丸（城の外に出っぱった陣地）を守ります。敵をたくさん追い返したら、門を開けて打って出ます。'},
   naka:{g:'atk',b:'間',t:'天守の中',d:'城の部屋を一つずつ取り、城主の間へ',m:'約3分',h:'城の建物の中で戦います。ふすまに近づくと開き、中の敵が出てきます。部屋の敵を全部倒すと、その部屋を取れます。薬や小判が見つかることもあります。7つ取ると、奥の城主の間が開きます。'},
   siro:{g:'atk',b:'城',t:'攻城戦',d:'橋をかけ、丸太で門を突き、井楼から飛びこむ',m:'約3分',h:'城を攻め落とします。はじめに、右の板を3枚運んで堀に橋をかけます。一つ目の門は丸太で突き、二つ目の門は井楼（車のついた高い見張り台）に登って飛びこえます。竹束（弾よけの竹のたば）や丸太は、体を当てると押せます。最後に城代と戦います。'},
-  hata:{g:'mis',b:'旗',t:'旗取り合戦',d:'敵の旗をうばい、自分の陣へ持ち帰る',m:'約3分',h:'敵の陣にある旗に近づくと取れます。自分の旗まで持ち帰ると1本。先に3本取れば勝ちです。敵も旗を取りに来ます。自分の旗が取られている間は、点になりません。'},
+  hata:{g:'mis',b:'旗',t:'旗取り合戦',d:'敵の旗をうばい、自分の陣へ持ち帰る',m:'約4分',h:'1、光の柱を目ざして走り、敵の旗のそばで「旗を抜く」を押します。2、抜いた旗を持って、自分の旗まで走ります。着くと1本です。先に3本取れば勝ちです。敵も自分の旗を取りに来るので、取った敵を斬って取り返します。'},
   cart:{g:'mis',b:'荷',t:'兵糧の荷車',d:'米を積んだ荷車を、敵から守って運ぶ',m:'約2分',h:'荷車は、近くに自分がいて、まわりに敵がいないときだけ進みます。敵を追い払いながら、北の陣まで届けてください。'},
   goei:{g:'mis',b:'護',t:'若殿の護衛',d:'大将の若殿を守り、敵の中を抜ける',m:'約2分',h:'取り残された若殿を守って、味方の陣まで帰ります。若殿が倒れたら負けです。自分が離れすぎると、若殿は止まってしまいます。'},
   endl:{g:'try',b:'限',t:'無限の乱戦',d:'力尽きるまで戦い、倒した数を競う',m:'何分でも',h:'終わりのない乱戦です。倒すほど段が上がり、敵が増えます。2段ごとに武将が現れます。'},
@@ -1656,10 +1656,10 @@ const X2={
     hud:()=>`荷車 ${Math.ceil(S.vh)}%　のこり${Math.round((1-(S.vp||0))*136)}m`,battle:vipB,flow:vipFlow},
   goei:{sun:4,wx:4,w:'若殿を、無事に味方の陣まで送り届けました。',begin(){keepM(16);put1(2,-146);S.front=-150;const v=vip({z0:-152,z1:-14,sp:2,cap:1,sword:false,yaw:0});v.z=v.pz=-152;mates.slice(0,16).forEach((m,i)=>{m.ox3=(i%2?1:-1)*(2.4+(i>>2)*1.3);m.oz3=((i>>1)%4-1.5)*2.8;m.x=m.ox3;m.z=-150+m.oz3});if(!P.blade)setBlade(true);P.yaw=PI;say('若殿を守れ','味方の陣まで、敵の中を抜ける',2800)},
     hud:()=>`若殿 ${Math.ceil(S.vh)}%　のこり${Math.round((1-(S.vp||0))*138)}m`,battle:vipB,flow:vipFlow},
-  hata:{sun:2,wx:1,w:'敵の旗を3本うばいました。',begin(){S.hf=0;S.my=0;S.en=0;S.fs=0;S.thT=lv3(20,13,9);put1(0,-26);if(!P.blade)setBlade(true);keepM(34);for(let i=0,q=lv3(3,4,6);i<q;i++){const x=(i-(q-1)/2)*3,z=-124+(i%2)*2;elite(x,z,{post:1,hold:true,line:z,extra:false,run:0,hp:1})}say('旗を奪え','敵の旗を取り、自分の旗まで持ち帰る',2800)},
-    hud:()=>`旗　味方 ${S.my} - ${S.en} 敵${S.hf?'　旗を運べ！':S.fs?'　旗を取り返せ！':''}`,battle(dt){openB(dt,lv3(16,24,32),0,-30);din(dt)},
+  hata:{sun:2,wx:1,w:'敵の旗を3本うばいました。',begin(){S.hf=0;S.my=0;S.en=0;S.fs=0;S.thT=lv3(20,13,9);put1(0,-26);if(!P.blade)setBlade(true);keepM(34);for(let i=0,q=lv3(3,4,6);i<q;i++){const x=(i-(q-1)/2)*3,z=-124+(i%2)*2;elite(x,z,{post:1,hold:true,line:z,extra:false,run:0,hp:1})}say('旗を奪え','光の柱が目じるし。敵の旗を抜き、持ち帰って1本。3本で勝ち',4200)},
+    hud:()=>`旗　味方 ${S.my} - ${S.en} 敵`,battle(dt){openB(dt,lv3(16,24,32),0,-30);din(dt)},
     flow(dt){const A=[0,-20],B=[0,-128],th=units.find(u=>u.thf&&!u.dead);const set=(g,x,z,o)=>{g.position.set(x,gy(x,z)+(o||0),z)};set(poles[0],S.fs===2&&th?th.x:S.fp?S.fp[0]:A[0],S.fs===2&&th?th.z:S.fp?S.fp[1]:A[1],S.fs===2&&th?.7:0);poles[1].visible=!S.hf;set(poles[1],...B);
-      if(!S.hf&&Math.hypot(P.x-B[0],P.z-B[1])<2.4&&!P.dn){S.hf=1;say('敵の旗を取った！','自分の旗まで走れ',2000);sfx.cry(.24);for(let i=0;i<lv3(4,6,8);i++){const u=spawn('foot',P.x+rr(-9,9),P.z-rr(9,16),{extra:true});Object.assign(u,{gun:false,tg:P,dp:-99,v:rr(4.6,5.4)})}}if(S.hf&&P.dn){S.hf=0;feed('旗を落とした')}
+      flStep(dt);if(S.hf&&P.dn){S.hf=0;feed('旗を落とした。もう一度取りに行け')}
       if(S.hf&&Math.hypot(P.x-A[0],P.z-A[1])<3.2){if(S.fs)pts('先に自分の旗を取り返せ');else{S.hf=0;S.my++;S.score+=1500;S.cap=100;S.php=Math.min(100,S.php+50);say(`旗を奪った！　${S.my}本目`,'',1800);sfx.taiko();sfx.cry(.3);if(S.my>=3)return finish(true)}}
       if(S.fs===2&&(!th)){S.fs=1;S.fp=S.lp;feed('自分の旗が落ちた。拾って戻せ')}if(S.fs===1&&S.fp&&Math.hypot(P.x-S.fp[0],P.z-S.fp[1])<2.4){S.fs=0;S.fp=null;pts('旗を取り返した');S.score+=400}if(th&&S.fs===2){S.lp=[th.x,th.z];if(th.z<-124){th.gone=1;S.fs=0;S.fp=null;S.en++;say('旗を取られた',`敵 ${S.en}本目`,2000);sfx.horn();if(S.en>=3)return finish(false,'旗をうばわれた')}}
       if(!th&&!S.fs&&(S.thT-=dt)<0){S.thT=lv3(26,18,13);const u=spawn('foot',rr(-26,26),-96,{extra:true,hp:3,max:3});Object.assign(u,{gun:false,sword:true,thf:1,cap:1,v:lv3(3.6,4.1,4.5)});feed('敵の旗取りが来る')}}},
@@ -1997,7 +1997,7 @@ const rkT=i=>{const k=rxR(i),n=RX[i]||0;return`${RKN[k]}　倒した数 ${n}人$
    城攻めの道具（堀の橋・丸太・井楼）、天守の中、敵の鎧で変装、面頬、長篠の一日
    =================================================================== */
 /* ----- その場で押せる行動ボタン。手当てのボタンと同じ所に出る ----- */
-function actOf(){if(!S||mode!=='play'||P.dn||P.ride||P.tsu||P.sl>.2||P.kap)return null;return S_('siro')?siroAct():disAct()}
+function actOf(){if(!S||mode!=='play'||P.dn||P.ride||P.tsu||P.sl>.2||P.kap)return null;return flNear()?{t:'旗を抜く',f:flTake}:S_('siro')?siroAct():disAct()}
 /* ===== 攻城戦：板を運んで堀に橋をかけ、丸太で門を突き、井楼から城へ飛びこむ ===== */
 const MZ=[-50,-45.6],PLX=[7.5,-33];let moatW=null;
 group('siro2',()=>{const L=[];for(const z of [MZ[0]-.35,MZ[1]+.35])for(let i=0;i<60;i++)L.push(at(Bx(1.7,.5,.9),['#6b5638','#745e3e','#61502f'][i%3],-49+i*1.66,.02,z,rr(-.1,.1),rr(-.05,.05)));mesh(L,0,0,0);
@@ -2239,6 +2239,19 @@ function ui9(){const no=e=>{if(e.cancelable)e.preventDefault()},o={passive:false
   let lt=0;document.addEventListener('touchend',e=>{const t=e.timeStamp,q=t-lt<380;lt=t;const s=e.target,b=s.closest&&s.closest('button,a,input,select,label');if(mode==='play'||mode==='open'){if(s===cv||s.closest&&s.closest('#touch,#stick,#cmd,#aid')||!b)no(e)}else if(q&&!b)no(e)},o);
   /* それでも拡大されたら、もとの大きさへもどす */
   const v=window.visualViewport,m=document.querySelector('meta[name=viewport]');if(v&&m&&touch){const c=m.content;let w=0;const fix=()=>{if(v.scale<1.02||performance.now()<w)return;w=performance.now()+700;if(document.activeElement&&document.activeElement.tagName==='INPUT'&&mode!=='play')return;m.content=c.replace(/,?(maximum|minimum)-scale=[\d.]+/g,'')+',minimum-scale=1,maximum-scale=1.0001';setTimeout(()=>{m.content=c;scrollTo(0,0)},60)};v.addEventListener('resize',fix);v.addEventListener('scroll',fix)}}
+
+/* ===== 旗取り合戦：今なにをするかを、光の柱・矢印・距離・ボタンで教える ===== */
+const FA=[0,-20],FB=[0,-128];const flB=new THREE.Group();{const m=o=>new THREE.MeshBasicMaterial({color:'#ffc24a',transparent:true,opacity:o,depthWrite:false,fog:false,side:THREE.DoubleSide}),a=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,26,16,1,true),m(.3)),b=new THREE.Mesh(new THREE.RingGeometry(2.7,3.1,40).rotateX(-PI/2),m(.8));a.position.y=13;b.position.y=.16;flB.add(a,b);for(const q of flB.children)q.frustumCulled=false;flB.visible=false;scene.add(flB)}
+/* 今の行き先と、することの文 */
+function flGoal(){const th=units.find(u=>u.thf&&!u.dead);if(S.fs===2&&th)return[th.x,th.z,'自分の旗を取り返せ'];if(S.fs===1&&S.fp)return[S.fp[0],S.fp[1],'落ちた旗を拾え'];if(S.hf)return[...FA,'自分の旗へ持ち帰れ'];return[...FB,'敵の旗を抜け']}
+function flTake(){if(!S||S.hf||mode!=='play'||P.dn)return;S.hf=1;S.flP=0;say('敵の旗を取った！','光の柱まで走り、自分の旗へ持ち帰れ',2600);sfx.wood(0);sfx.cry(.24);vibe(50);for(let i=0;i<lv3(4,6,8);i++){const u=spawn('foot',P.x+rr(-9,9),P.z-rr(9,16),{extra:true});if(u)Object.assign(u,{gun:false,tg:P,dp:-99,v:rr(4.6,5.4)})}}
+const flNear=()=>S_('hata')&&!S.hf&&!P.dn&&Math.hypot(P.x-FB[0],P.z-FB[1])<3.1;
+/* そばにいるだけでも、1秒半で抜ける。ボタンならすぐ抜ける */
+function flStep(dt){if(flNear()){S.flP=(S.flP||0)+dt/1.5;if(S.flP>=1)flTake()}else S.flP=0}
+function draw10(){const on=S&&S_('hata')&&(mode==='play'||mode==='paused'),e=$('hg');flB.visible=!!on;if(!on){if(!e.hidden)e.hidden=true;for(const p of poles)p.scale.setScalar(1);return}
+  const g=flGoal(),d=Math.hypot(g[0]-P.x,g[1]-P.z);flB.position.set(g[0],gy(g[0],g[1]),g[1]);flB.children[0].material.opacity=.24+.1*Math.sin(T*4)+(d<6?-.12:Math.min(.3,d/260));flB.children[0].scale.x=flB.children[0].scale.z=1+d/40;e.hidden=false;const a=Math.atan2(g[0]-P.x,-(g[1]-P.z))+P.yaw,t=g[2]+'|'+Math.round(d);e.children[0].style.transform=`rotate(${a}rad)`;if(e.v!==t){e.v=t;e.children[1].textContent=g[2];e.children[2].textContent=Math.round(d)+'m'}
+  /* 持っている旗は、左の手もとに見える */
+  const q=poles[1];q.visible=true;if(S.hf&&!CM){const s=Math.sin(P.yaw),c=Math.cos(P.yaw),f=1.5,l=-Math.tan(cam.fov*PI/360)*cam.aspect*f*(cam.aspect<1?.62:.74);q.scale.setScalar(cam.aspect<1?.2:.24);q.rotation.y=P.yaw;q.position.set(P.x-s*f+c*l,gy(P.x,P.z)+(P.lh||0)+(cam.aspect<1?.84:.72)+Math.abs(Math.sin(T*7))*Math.min(.05,(P.sp||0)*.012),P.z-c*f-s*l)}else{q.scale.setScalar(1);q.rotation.y=0}}
 
 const hot=window.claude?.hot;hot?.snapshot(()=>({S3:S&&mode!=='end'&&!S.tut?S:null}));
 let btO=store.get('bo',1);function boot(d){$('touch').style.opacity=btO;ui2x();ui3x();ui4x();ui5x();ui6();ui8();ui9();size();home();if(d&&d.S3&&d.S3.guns&&d.S3.kind){S=d.S3;mode='how';start2()}$('go').textContent='戦をえらぶ';quality();langIn();for(const e of document.querySelectorAll('#title button'))e.disabled=false;if(!store.get('tut')&&!best)$('tutb').classList.add('rec');requestAnimationFrame(frame)}

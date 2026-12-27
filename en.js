@@ -1702,7 +1702,16 @@ window.EN={
 "右の隊、あそこへ行け！": "Right, go there!",
 "右の隊、ついて来い！": "Right, follow me!",
 "右の隊、思うように戦え！": "Right, fight freely!",
-"右の隊、陣形をとけ": "Right, break formation"
+"右の隊、陣形をとけ": "Right, break formation",
+"自分の旗を取り返せ": "Get your flag back",
+"落ちた旗を拾え": "Pick up the flag",
+"自分の旗へ持ち帰れ": "Carry it to your flag",
+"敵の旗を抜け": "Pull up the enemy flag",
+"旗を抜く": "Pull flag",
+"光の柱まで走り、自分の旗へ持ち帰れ": "Run to the pillar of light at your own flag",
+"光の柱が目じるし。敵の旗を抜き、持ち帰って1本。3本で勝ち": "Follow the light. Pull the enemy flag and bring it back. 3 to win",
+"旗を落とした。もう一度取りに行け": "Flag dropped. Go and get it again",
+"1、光の柱を目ざして走り、敵の旗のそばで「旗を抜く」を押します。2、抜いた旗を持って、自分の旗まで走ります。着くと1本です。先に3本取れば勝ちです。敵も自分の旗を取りに来るので、取った敵を斬って取り返します。": "1. Run to the pillar of light and tap \"Pull flag\" beside the enemy flag. 2. Carry it back to your own flag to score one. First to 3 wins. The enemy comes for your flag too, so cut down the thief to get it back."
 },
 "r": [
 [

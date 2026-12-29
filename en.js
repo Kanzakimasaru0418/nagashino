@@ -2813,7 +2813,15 @@ window.EN={
 "清七が、新しく部隊にくわわりました。": "Seishichi joined your squad.",
 "市松が、新しく部隊にくわわりました。": "Ichimatsu joined your squad.",
 "半蔵次が、新しく部隊にくわわりました。": "Hanzoji joined your squad.",
-"五郎太が、新しく部隊にくわわりました。": "Gorota joined your squad."
+"五郎太が、新しく部隊にくわわりました。": "Gorota joined your squad.",
+"とどめ": "Finished",
+"まだ息がある。": "He is still breathing.",
+"近づいて斬れば、とどめになる": "Get close and strike to finish him",
+"傷の浅い敵が、起き上がった！": "A lightly wounded foe got up!",
+"情けの一太刀": "Merciful Blade",
+"1回の戦で、とどめを10回さす": "Finish 10 foes in one battle",
+"息のある敵（だいだい色の印）に近づいて斬る。": "Strike a foe who still breathes (orange mark).",
+"ほうっておくと起き上がることがある": "Left alone, he may get up again"
 },
 "r": [
 [

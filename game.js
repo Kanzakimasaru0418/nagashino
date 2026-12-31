@@ -1207,7 +1207,7 @@ function look(dx,dy){if(P.air){const k=CONFIG.look*(touch?.95:.6);P.air.yaw=wrap
   const k=CONFIG.look*(touch?1:.55)*mix(1,.5,P.ads)*(foe&&touch?.6:1);P.yaw=wrap(P.yaw-dx*k);P.pitch=clamp(P.pitch-dy*k,-.8,.6);lookIdle=0}
 function camera(dt){
   if(CM)stepCine(dt);
-  const asp=innerWidth/innerHeight,b=T*1.6;shake*=Math.exp(-dt*4.5);const k=calm?0:shake*shake*.05;
+  const asp=cam.aspect,b=T*1.6;shake*=Math.exp(-dt*4.5);const k=calm?0:shake*shake*.05;
   if(DR&&mode==='title')dressCam(asp);else if(mode==='title'||mode==='how'){cam.position.set(Math.sin(T*.13)*2.2-1,1.05+gy(-1,-34),-34);cam.rotation.set(.055,Math.sin(T*.1)*.13+.1,0,'YXZ');cam.fov=asp<1?62:46;rig.visible=false}
   else{rig.visible=true;const mv=Math.min(1.7,P.sp/2.6);cam.position.set(P.x,1.68+(P.ft||0)+gy(P.x,P.z)+(P.vault?P.vault.h:0)+(P.lh||0)+(P.ride?.52+Math.abs(Math.sin(P.ride.gp*.5+.4))*.1*P.ride.run:0)-down()*1.2-(P.ride&&P.guard?.5:0)-(P.crk||0)*.72+Math.sin(T*9)*.022*mv+Math.sin(b)*.006-(mode==='end'&&S.php<=0?Math.min(1.1,(cine+=dt)*1.4):cine=0),P.z);
     cam.rotation.set((P.pitch+(P.wA?Math.sin(T*2.3)*.006:0))*(1-down())+down()*.42-(P.vault?Math.sin(P.vault.t*PI)*.28:0)+rr(-k,k),P.yaw+rr(-k,k),-P.vx*.008+rr(-k,k)*.6+(mode==='end'&&S.php<=0?cine*.5:0)+down()*.5,'YXZ');cam.fov=mix(asp<1?74:62,P.bow?(asp<1?58:47):gw().fov?gw().fov+(asp<1?8:0):asp<1?46:36,P.ads);rig.visible=(!P.dn||P.dn>3.1)&&!S.y;if(OP)opCam(asp);else if(CM)cineCam(asp);else if(P.air)airCam(asp);else if(S.kan)camK();else if(P.vc)vcCam(asp);
@@ -1226,7 +1226,7 @@ function camera(dt){
       else{kP.set(.17+Math.sin(T*4.6)*.01*mv,-.27+Math.abs(Math.sin(T*9))*.012*mv+Math.sin(b)*.004,-.52);kT.set(-.28,.78,-.56)}
       const f=1-Math.exp(-dt*(q>.28||P.td?34:13));kC.lerp(kP,f);kD.lerp(kT,f);kat.position.copy(kC);kat.quaternion.setFromUnitVectors(kZ,V.copy(kD).normalize())}
     for(const o of sleeves){o.visible=kat.visible;if(!o.visible)continue;o.position.copy(o.hand).applyQuaternion(kat.quaternion).add(kat.position);V.copy(o.position).sub(o.sh);o.scale.set(1,V.length(),1);o.quaternion.setFromUnitVectors(V2.set(0,1,0),V.normalize())}}
-  if(mode!=='title'&&mode!=='how')cam14(dt);cam.updateProjectionMatrix();const f=ren.domElement.height/(2*Math.tan(cam.fov*PI/360));smoke.m.uniforms.h.value=fire.m.uniforms.h.value=f;sky.position.copy(cam.position);sky.position.y=0;
+  if(mode!=='title'&&mode!=='how')cam14(dt);{const a=Math.tan(cam.fov*PI/360),b=Math.tan(fov22()*PI/360);rig.position.z=-(a/b-1)*.42}cam.updateProjectionMatrix();const f=ren.domElement.height/(2*Math.tan(cam.fov*PI/360));smoke.m.uniforms.h.value=fire.m.uniforms.h.value=f;sky.position.copy(cam.position);sky.position.y=0;
   {const z=P.out&&S&&mode!=='title'?Math.round((cam.position.z-16)/4)*4:-18,x=P.out&&S?Math.round(cam.position.x/4)*4:0;if(sun.target.position.z!==z||sun.target.position.x!==x){sun.target.position.set(x,gy(x,z),z);sun.position.copy(SUN).multiplyScalar(65).add(sun.target.position)}}
   {const k=down(),q=k>.02?`blur(${(k*4.5).toFixed(1)}px)`:'';if(mode==='play'&&cv.style.filter!==q)cv.style.filter=q}
 }
@@ -1275,9 +1275,13 @@ function radar(){if(rT++%5)return;const A=P.air||P,c=rc,k=80/(P.air?100:46),cy=M
   if(S.as&&lord&&!lord.dead){let [x,y]=q(lord.x,lord.z);const d=Math.hypot(x-84,y-84),m=Math.min(1,74/(d||1));x=84+(x-84)*m;y=84+(y-84)*m;c.fillStyle='#ffc24a';c.beginPath();c.moveTo(x,y-9);c.lineTo(x+8,y);c.lineTo(x,y+9);c.lineTo(x-8,y);c.fill()}}
 function shadowOn(v){if(ren.shadowMap.enabled===v)return;ren.shadowMap.enabled=v;sun.castShadow=v;scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}
 function quality(){lite6(ql==='low'?2:ql==='auto'?(ANDR?1:lite):0);size()}
-function size(){ren.setPixelRatio(pr);ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(FX)FX.fit()}
+let vW=0,vH=0;
+const vw22=()=>ren.domElement.clientWidth||innerWidth,vh22=()=>ren.domElement.clientHeight||innerHeight;
+/* 横に広い画面では、左右の見える幅を88度までにする。広すぎると、はしの人が横に太って見える */
+const HM22=Math.tan(44*PI/180),fov22=()=>{const m=Math.atan(HM22/cam.aspect)*360/PI;if(cam.fov>m)cam.fov=m;return cam.fov};
+function size(){vW=vw22();vH=vh22();ren.setPixelRatio(pr);ren.setSize(vW,vH,false);cam.aspect=vW/vH;fov22();cam.updateProjectionMatrix();if(FX)FX.fit()}
 let last=0,ft=0,fc=0;
-function frame(now){requestAnimationFrame(frame);const raw=Math.min(.25,(now-last)/1000||0);last=now;let dt=Math.min(.05,raw);
+function frame(now){requestAnimationFrame(frame);if(vw22()!==vW||vh22()!==vH)size();const raw=Math.min(.25,(now-last)/1000||0);last=now;let dt=Math.min(.05,raw);
   auto6(raw);
   if(mode==='lay')return;if(mode==='photo'){phoStep(dt);render();ui(dt);return}if(mode==='paused'||mode==='up'){render();return}
   if(slow>0){slow-=dt;dt*=.3}else if(mode==='play'&&!$('cmd').hidden)dt*=.35;update(dt);camera(dt);render();ui(dt)}
@@ -1316,7 +1320,7 @@ $('again').onclick=home;
 for(const e of document.querySelectorAll('.cof'))if(/^https:\/\//.test(COFFEE)){e.href=COFFEE;e.hidden=false}$('quit').onclick=home;$('res').onclick=resume;$('pau').onclick=pause;
 $('picks').onclick=e=>{const b=e.target.closest('button');if(!b||mode!=='up')return;UPS.find(u=>u.id===b.dataset.u).f();S.wave++;beginWave()};
 $('snd').onclick=()=>{muted=!muted;if(rainG)rainG.gain.value=wx.rain&&!muted?.13:0;$('wave').setAttribute('d',muted?'M17 9.5l5 5M22 9.5l-5 5':'M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});addEventListener('resize',size);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});addEventListener('resize',size);addEventListener('orientationchange',()=>{for(const t of [60,250,600,1200])setTimeout(size,t)});
 
 /* ===================================================================
    追加の遊び：夜戦・追撃戦・殿・勝ち抜き戦・物語、出世と家来、鍛冶場、図鑑、設定
